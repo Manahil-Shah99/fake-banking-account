@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DemoBank — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="brand">DemoBank <span class="sub">— Educational Project Only</span></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="money.html">Deposit / Withdraw</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="cards.html">Cards</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Demo Login</a>
+      <button class="btn small outline" id="themeBtn" type="button">Light mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Dashboard</h2>
+    <p class="muted" id="welcomeText"></p>
+
+    <section class="account-overview">
+      <div class="account-card">
+        <div>
+          <div class="acct-name" id="acctName"></div>
+          <div class="acct-number" id="acctNumber"></div>
+        </div>
+        <div>
+          <div class="balance-label">Available balance</div>
+          <div class="balance" id="balance"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="money.html">Deposit / Withdraw</a>
+        <a class="btn outline" href="transfer.html">Send Money</a>
+        <a class="btn outline" href="transactions.html">All Transactions</a>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h3>Recent Transactions</h3>
+        <ul class="tx-list" id="recentList"></ul>
+      </section>
+
+      <section class="card">
+        <h3>Account Details</h3>
+        <dl class="details">
+          <dt>Username</dt><dd id="detailUsername"></dd>
+          <dt>Account number</dt><dd id="detailNumber"></dd>
+          <dt>Account type</dt><dd id="detailType"></dd>
+          <dt>Created</dt><dd id="detailCreated"></dd>
+          <dt>Transactions</dt><dd id="detailCount"></dd>
+        </dl>
+        <div class="form-row">
+          <button type="button" class="btn small danger" id="resetBtn">Reset Demo Account</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>DemoBank — Educational Project Only. No real banking functionality.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

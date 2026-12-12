@@ -1,0 +1,154 @@
+/* ============ THEME COLORS (dark is the default) ============ */
+:root{
+  --bg:#0b0b0b;
+  --bg2:#070707;
+  --panel:#111;
+  --text:#fff;
+  --muted:#bdbdbd;
+  --gold:#d4af37;
+  --accent:#ffd700;
+  --link:#ffd700;
+  --glass:rgba(255,255,255,0.03);
+  --border:rgba(255,255,255,0.08);
+  --shadow:rgba(0,0,0,0.6);
+  --input-bg:#1a1a1a;
+  --success:#ffd700;
+  --error:#ff6b6b;
+  --header-bg:rgba(11,11,11,0.95);
+  --radius:12px;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+
+/* Light mode: JavaScript sets data-theme="light" on the <html> tag */
+[data-theme="light"]{
+  --bg:#f6f3ea;
+  --bg2:#ece7d8;
+  --panel:#ffffff;
+  --text:#1a1a1a;
+  --muted:#5f5f5f;
+  --gold:#a8861a;
+  --accent:#d4af37;
+  --link:#7a5c00;
+  --glass:rgba(0,0,0,0.04);
+  --border:rgba(0,0,0,0.15);
+  --shadow:rgba(0,0,0,0.12);
+  --input-bg:#ffffff;
+  --success:#2e7d32;
+  --error:#c62828;
+  --header-bg:rgba(246,243,234,0.95);
+  color-scheme:light;
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+html{background:var(--bg2)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--text);line-height:1.5}
+a{color:var(--link);text-decoration:none}
+.container{max-width:1000px;margin:28px auto;padding:20px}
+.muted{color:var(--muted)}
+.accent{color:var(--gold);font-weight:700}
+.debit{color:var(--error);font-weight:700}
+.small-text{font-size:0.85rem}
+
+/* ============ HEADER AND NAVIGATION ============ */
+.site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 24px;background:var(--header-bg);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;font-size:1.1rem;color:var(--gold)}
+.brand .sub{font-weight:400;font-size:0.8rem;color:var(--muted);margin-left:8px}
+
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a{margin:0 8px;color:var(--muted);font-size:0.95rem}
+nav a:hover,nav a.active{color:var(--link)}
+nav a.active{font-weight:700}
+nav .btn{margin-left:8px}
+
+.menu-btn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);font-size:1.3rem;border-radius:8px;padding:2px 10px;cursor:pointer}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font:inherit;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--gold),var(--accent));color:#000;border:none}
+.btn.primary:hover{opacity:0.9}
+.btn.outline{background:transparent;color:var(--muted)}
+.btn.outline:hover{color:var(--link)}
+.btn.small{padding:6px 10px;font-size:0.85rem}
+.btn.danger{background:transparent;color:var(--error);border-color:var(--error)}
+
+/* ============ HOME PAGE ============ */
+.hero{padding:40px;border-radius:var(--radius);background:var(--glass);box-shadow:0 6px 18px var(--shadow)}
+.hero h1{font-size:2rem;margin:0 0 8px;color:var(--gold)}
+.lead{color:var(--muted);margin:0 0 18px}
+.actions{margin:16px 0;display:flex;gap:10px;flex-wrap:wrap}
+.features{display:flex;gap:18px;margin-top:22px}
+.features article{flex:1;padding:14px;background:var(--glass);border-radius:10px}
+.note{color:var(--muted);margin-top:12px}
+.site-footer{text-align:center;padding:18px;color:var(--muted)}
+
+/* ============ CARDS (PANELS) ============ */
+.center-card{max-width:700px;margin:30px auto;padding:22px;background:var(--glass);border-radius:12px}
+.card{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 8px 24px var(--shadow)}
+.card h2,.card h3{margin-top:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stack > * + *{margin-top:18px}
+
+/* ============ FORMS ============ */
+label{display:block;margin-top:14px;margin-bottom:6px;font-weight:600;font-size:0.95rem}
+input,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);font-size:0.85rem;margin:4px 0 0}
+.form-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* Success and error messages under forms */
+.msg{margin:12px 0 0;min-height:1.2em;font-weight:600}
+.msg.success{color:var(--success)}
+.msg.error{color:var(--error)}
+
+/* ============ DASHBOARD ============ */
+.account-overview{margin:20px 0}
+.account-card{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:12px;background:var(--glass);border:1px solid var(--border)}
+.acct-name{font-weight:700;font-size:1.1rem}
+.acct-number{color:var(--muted);margin-top:6px}
+.balance-label{color:var(--muted);font-size:0.85rem;text-align:right}
+.balance{font-size:1.6rem;color:var(--gold);font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dl.details{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+dl.details dt{color:var(--muted)}
+dl.details dd{margin:0;text-align:right}
+
+/* ============ TRANSACTION LIST ============ */
+.tx-list{list-style:none;padding:0;margin:12px 0}
+.tx-list li{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px dashed var(--border)}
+.tx-list .tx-right{text-align:right}
+.filters{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.filters input{flex:1;min-width:180px;width:auto}
+.filters select{width:auto}
+
+/* ============ BANK CARDS PAGE ============ */
+.cards-grid{display:flex;gap:18px;flex-wrap:wrap}
+.card-card{width:320px;height:180px;border-radius:14px;padding:18px;background:linear-gradient(135deg,#0e0b07,#271b08);color:#fff;position:relative;box-shadow:0 10px 30px var(--shadow)}
+.card-card.alt{background:linear-gradient(135deg,#1a0813,#261026)}
+.chip{width:44px;height:30px;background:linear-gradient(90deg,#ffd,#b77);border-radius:4px;margin-bottom:18px;opacity:0.8}
+.card-number{font-weight:700;letter-spacing:2px;margin-top:12px;white-space:pre}
+.card-footer{display:flex;justify-content:space-between;margin-top:28px;color:#bdbdbd}
+
+/* ============ TOAST NOTIFICATIONS ============ */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 40px)}
+.toast{background:var(--panel);color:var(--text);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;box-shadow:0 6px 20px var(--shadow)}
+.toast.error{border-left-color:var(--error)}
+
+/* ============ MOBILE ============ */
+@media (max-width:760px){
+  .features{flex-direction:column}
+  .two-col{grid-template-columns:1fr}
+  .container{padding:14px}
+  .hero{padding:22px}
+  .card-card{width:100%}
+  .account-card{flex-direction:column;align-items:flex-start;gap:10px}
+  .balance-label{text-align:left}
+
+  .menu-btn{display:inline-block}
+  nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:8px 0}
+  nav.open{display:flex}
+  nav a{margin:6px 0}
+  nav .btn{margin:8px 0 0}
+  .brand .sub{display:none}
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DemoBank — Deposit / Withdraw</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="money">
+  <header class="site-header">
+    <div class="brand">DemoBank <span class="sub">— Educational Project Only</span></div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="money.html">Deposit / Withdraw</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="cards.html">Cards</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Demo Login</a>
+      <button class="btn small outline" id="themeBtn" type="button">Light mode</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Deposit / Withdraw (Simulation)</h2>
+    <p class="muted">Available balance: <strong class="accent" id="currentBalance"></strong></p>
+
+    <div class="two-col">
+      <section class="card">
+        <h3>Deposit</h3>
+        <form id="depositForm" novalidate>
+          <label for="depositAmount">Amount (USD)</label>
+          <input id="depositAmount" type="number" step="0.01" min="0.01" placeholder="100.00">
+
+          <label for="depositNote">Note</label>
+          <input id="depositNote" maxlength="60" placeholder="optional">
+
+          <div class="form-row">
+            <button type="submit" class="btn primary">Deposit</button>
+          </div>
+        </form>
+        <p id="depositMsg" class="msg"></p>
+      </section>
+
+      <section class="card">
+        <h3>Withdraw</h3>
+        <form id="withdrawForm" novalidate>
+          <label for="withdrawAmount">Amount (USD)</label>
+          <input id="withdrawAmount" type="number" step="0.01" min="0.01" placeholder="50.00">
+
+          <label for="withdrawNote">Note</label>
+          <input id="withdrawNote" maxlength="60" placeholder="optional">
+
+          <div class="form-row">
+            <button type="submit" class="btn primary">Withdraw</button>
+          </div>
+        </form>
+        <p id="withdrawMsg" class="msg"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <small>DemoBank — Educational Project Only. No real banking functionality.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
